@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: oklch(0.985 0.018 95);
+  --color-ink: oklch(0.17 0.012 80);
+  --color-cimed: oklch(0.845 0.172 88);
+  --color-cimed-deep: oklch(0.74 0.158 72);
+  --color-cimed-soft: oklch(0.92 0.11 95);
+  --color-verde: oklch(0.585 0.16 152);
+  --color-azul: oklch(0.36 0.13 265);
+
+  --font-display: var(--font-anton);
+  --font-sans: var(--font-archivo);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Impact, sans-serif;
+  }
+  .italic-skew {
+    transform: skewX(-7deg);
+  }
+  .stroke-ink {
+    -webkit-text-stroke: 2px var(--color-ink);
+    color: transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
